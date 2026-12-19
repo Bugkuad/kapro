@@ -18,8 +18,8 @@ p{font-size:14px;opacity:.8;max-width:320px;margin:12px auto 0}</style>
 <script>
 {
 const K='kapro-token',SRC='https://api.github.com/repos/Bugkuad/kapro-data/contents/studio.html';
-const m=/[#&]t=([\w-]+)/.exec(location.hash);
-if(m){localStorage.setItem(K,m[1]);history.replaceState(null,'',location.pathname)}
+const m=/[#&]t=([\w-]+)/.exec(location.hash)||/[?&]k=([\w-]+)/.exec(location.search);
+if(m){localStorage.setItem(K,m[1]);if(!location.search.includes('k='))history.replaceState(null,'',location.pathname+'?k='+m[1])}
 const msg=t=>{document.getElementById('msg').textContent=t};
 const ask=t=>{msg(t);document.getElementById('f').hidden=false};
 async function open_(){const tok=localStorage.getItem(K);if(!tok)return ask('ใส่กุญแจครั้งเดียวต่อเครื่อง แล้วเครื่องนี้จะจำไว้');
